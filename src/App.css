@@ -32,12 +32,43 @@ h1 {
   gap: 1rem;
 }
 
+.floor-section {
+  margin-bottom: 2rem;
+}
+
+.floor-heading {
+  margin: 0 0 1rem;
+  color: #0f172a;
+  font-size: 1.5rem;
+}
+
 .house-card {
+  display: block;
+  width: 100%;
   padding: 1.25rem;
+  color: inherit;
+  text-align: left;
   border: 1px solid #e2e8f0;
   border-radius: 0.75rem;
   background: #ffffff;
   box-shadow: 0 8px 20px rgb(15 23 42 / 6%);
+  cursor: pointer;
+  font: inherit;
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+
+.house-card:hover,
+.house-card:focus-visible {
+  border-color: #3b82f6;
+  box-shadow: 0 10px 24px rgb(59 130 246 / 15%);
+  transform: translateY(-2px);
+}
+
+.house-card:focus-visible,
+.back-button:focus-visible,
+.document-link:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 2px;
 }
 
 .card-heading {
@@ -47,7 +78,7 @@ h1 {
   gap: 1rem;
 }
 
-.card-heading h2 {
+.card-heading h3 {
   margin: 0;
   color: #0f172a;
 }
@@ -90,6 +121,83 @@ dd {
   margin: 0.25rem 0 0;
   color: #1e293b;
   font-weight: 600;
+}
+
+.view-link {
+  display: block;
+  margin-top: 1.25rem;
+  color: #2563eb;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.back-button {
+  padding: 0;
+  border: 0;
+  color: #2563eb;
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+}
+
+.detail-header {
+  margin-top: 2rem;
+}
+
+.detail-title {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.detail-title h1 {
+  margin: 0.5rem 0;
+}
+
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+.detail-card {
+  padding: 1.25rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.75rem;
+  background: #ffffff;
+  box-shadow: 0 8px 20px rgb(15 23 42 / 6%);
+}
+
+.detail-card h2 {
+  margin: 0 0 1.25rem;
+  color: #0f172a;
+  font-size: 1.15rem;
+}
+
+.details-list {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+}
+
+.details-list dd {
+  margin-top: 0.2rem;
+}
+
+.document-list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.document-link {
+  color: #2563eb;
+  font-weight: 600;
+}
+
+.document-link.unavailable,
+.muted {
+  color: #64748b;
 }
 
 .message {

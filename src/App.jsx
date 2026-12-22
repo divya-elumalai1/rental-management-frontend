@@ -1,23 +1,33 @@
 import { useEffect, useState } from 'react'
+import { getHouses } from './api'
+import HouseDetailsPage from './pages/HouseDetailsPage'
+import HouseListPage from './pages/HouseListPage'
 import './App.css'
 
-const API_URL = 'http://localhost:3000/api'
+function getHouseIdFromHash() {
+  const match = window.location.hash.match(/^#\/houses\/(\d+)$/)
+  return match ? match[1] : null
+}
 
 function App() {
+  const [selectedHouseId, setSelectedHouseId] = useState(getHouseIdFromHash)
   const [houses, setHouses] = useState([])
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState('')
 
   useEffect(() => {
+    function handleHashChange() {
+      setSelectedHouseId(getHouseIdFromHash())
+    }
+
+    window.addEventListener('hashchange', handleHashChange)
+    return () => window.removeEventListener('hashchange', handleHashChange)
+  }, [])
+
+  useEffect(() => {
     async function loadHouses() {
       try {
-        const response = await fetch(`${API_URL}/houses`)
-
-        if (!response.ok) {
-          throw new Error('Unable to load houses.')
-        }
-
-        setHouses(await response.json())
+        setHouses(await getHouses())
       } catch (requestError) {
         setError(requestError.message)
       } finally {
@@ -28,42 +38,25 @@ function App() {
     loadHouses()
   }, [])
 
+  function openHouse(houseId) {
+    window.location.hash = `/houses/${houseId}`
+  }
+
+  function goToHouseList() {
+    window.location.hash = ''
+  }
+
+  if (selectedHouseId) {
+    return <HouseDetailsPage houseId={selectedHouseId} onBack={goToHouseList} />
+  }
+
   return (
-    <main className="app">
-      <header className="page-header">
-        <p className="eyebrow">Smart Rental Management System</p>
-        <h1>Houses</h1>
-        <p className="subtitle">Manage the units in your building.</p>
-      </header>
-
-      {isLoading && <p className="message">Loading houses...</p>}
-      {error && <p className="message error">{error}</p>}
-
-      {!isLoading && !error && (
-        <section className="house-grid" aria-label="House list">
-          {houses.map((house) => (
-            <article className="house-card" key={house.id}>
-              <div className="card-heading">
-                <h2>{house.houseNumber}</h2>
-                <span className={`status ${house.occupancyStatus.toLowerCase()}`}>
-                  {house.occupancyStatus.replace('_', ' ')}
-                </span>
-              </div>
-              <dl>
-                <div>
-                  <dt>Floor</dt>
-                  <dd>{house.floor}</dd>
-                </div>
-                <div>
-                  <dt>Configuration</dt>
-                  <dd>{house.configuration}</dd>
-                </div>
-              </dl>
-            </article>
-          ))}
-        </section>
-      )}
-    </main>
+    <HouseListPage
+      houses={houses}
+      isLoading={isLoading}
+      error={error}
+      onOpenHouse={openHouse}
+    />
   )
 }
 
