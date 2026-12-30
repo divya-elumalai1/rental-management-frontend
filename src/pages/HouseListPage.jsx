@@ -1,7 +1,7 @@
 import HouseCard from '../components/HouseCard'
-import AddRoundedIcon from '@mui/icons-material/AddRounded'
 import RefreshRoundedIcon from '@mui/icons-material/RefreshRounded'
-import { Alert, Box, Button, CircularProgress, Stack, Typography } from '@mui/material'
+import AddRoundedIcon from '@mui/icons-material/AddRounded'
+import { Alert, Box, Button, CircularProgress, Typography } from '@mui/material'
 
 function HouseListPage({
   houses,
@@ -18,33 +18,23 @@ function HouseListPage({
   )
 
   return (
-    <Box component="main" sx={{ px: { xs: 2, sm: 4, lg: 6 }, py: 5 }}>
-      <Stack
-        direction={{ xs: 'column', sm: 'row' }}
-        justifyContent="space-between"
-        alignItems={{ xs: 'stretch', sm: 'flex-start' }}
-        gap={2}
-        sx={{ mb: 4 }}
-      >
-        <Stack spacing={1}>
-          <Typography variant="overline" color="text.secondary" fontWeight={700}>
-            Property overview
-          </Typography>
-          <Typography variant="h3">Houses</Typography>
-          <Typography color="text.secondary">
-            Monitor the units in your building and open a house for more details.
-          </Typography>
-        </Stack>
-        <Button variant="contained" startIcon={<AddRoundedIcon />} onClick={onAddHouse}>
+    <main>
+      <header className="page-header">
+        <div>
+          <p className="eyebrow">Smart Rental Management System</p>
+          <h1>Houses</h1>
+          <p className="subtitle">Manage the units in your building.</p>
+        </div>
+        <Button className="add-house-button" variant="contained" startIcon={<AddRoundedIcon />} onClick={onAddHouse}>
           Add House
         </Button>
-      </Stack>
+      </header>
 
       {isLoading && (
-        <Stack alignItems="center" spacing={2} sx={{ py: 8 }}>
+        <Box className="message loading-message">
           <CircularProgress />
           <Typography color="text.secondary">Loading houses...</Typography>
-        </Stack>
+        </Box>
       )}
       {error && (
         <Alert
@@ -66,7 +56,7 @@ function HouseListPage({
 
       {!isLoading && !error && (
         floors.length === 0 ? (
-          <Alert severity="info">No houses have been added yet.</Alert>
+          <p className="message">No houses have been added yet.</p>
         ) : (
           <Box component="section" aria-label="House list">
             {floors.map((floor) => (
@@ -96,7 +86,7 @@ function HouseListPage({
           </Box>
         )
       )}
-    </Box>
+    </main>
   )
 }
 
