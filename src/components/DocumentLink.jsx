@@ -1,10 +1,13 @@
+import OpenInNewRoundedIcon from '@mui/icons-material/OpenInNewRounded'
+import { Link, Typography } from '@mui/material'
+
 function DocumentLink({ label, url }) {
   return url ? (
-    <a className="document-link" href={url} target="_blank" rel="noreferrer">
-      {label} ↗
-    </a>
+    <Link href={url} target="_blank" rel="noreferrer" underline="hover">
+      {label} <OpenInNewRoundedIcon sx={{ fontSize: '1rem', verticalAlign: 'middle' }} />
+    </Link>
   ) : (
-    <span className="document-link unavailable">{label} — not available</span>
+    <Typography variant="body2" color="text.secondary">{label} — not available</Typography>
   )
 }
 
