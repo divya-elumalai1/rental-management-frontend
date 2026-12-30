@@ -1,9 +1,16 @@
-function DetailSection({ title, children }) {
+import { Card, CardContent, Stack, Typography } from '@mui/material'
+
+function DetailSection({ title, icon, children }) {
   return (
-    <section className="detail-card">
-      <h2>{title}</h2>
-      {children}
-    </section>
+    <Card component="section">
+      <CardContent>
+        <Stack direction="row" alignItems="center" spacing={1} sx={{ mb: 2 }}>
+          {icon}
+          <Typography variant="h6">{title}</Typography>
+        </Stack>
+        {children}
+      </CardContent>
+    </Card>
   )
 }
 

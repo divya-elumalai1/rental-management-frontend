@@ -1,14 +1,14 @@
 # Rental Management Frontend
 
-React frontend for the Smart Rental Management System prototype.
+React/Vite frontend for the Smart Rental Management System.
 
 ## Run locally
 
-Start the API first in the `rental-management` repository:
+Start the Spring Boot API first in the backend repository:
 
 ```bash
-npm install
-npm run dev
+cd ../rental-management-backend
+mvn spring-boot:run
 ```
 
 Then start this frontend:
@@ -26,6 +26,5 @@ To use a different API URL, copy `.env.example` to `.env` and update
 Frontend API logging is controlled with `VITE_LOG_LEVEL`. Use `debug` during
 development and `warn` or `error` for production.
 
-Click any house card to open its details page. The details page currently shows
-sample tenant and water-reading data; document links remain unavailable until
-document storage is designed.
+Click any house card to open its details page. The house list and detail pages
+load data from the Spring Boot API.
